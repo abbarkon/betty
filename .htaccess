@@ -1,0 +1,16 @@
+Options -Indexes
+RewriteEngine On
+
+# Redirect to HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block access to sensitive files
+<FilesMatch "\.(env|sql|log|bak|sh|git)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Pretty URLs (optional)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
